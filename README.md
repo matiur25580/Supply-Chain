@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/matiur25580/Enterprise-Software-Supply-Chain-Security-Trust-Intelligence-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/matiur25580/Enterprise-Software-Supply-Chain-Security-Trust-Intelligence-Platform/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/matiur25580/Enterprise-Software-Supply-Chain-Security-Trust-Intelligence-Platform/actions/workflows/codeql.yml/badge.svg)](https://github.com/matiur25580/Enterprise-Software-Supply-Chain-Security-Trust-Intelligence-Platform/actions/workflows/codeql.yml)
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-22.22.2%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
@@ -134,7 +134,7 @@ The command provisions declared user, SBOM, vulnerability scan, artifact verific
 
 ### Prerequisites
 
-- Node.js 20 or newer and npm
+- Node.js 22.22.2 or newer and npm
 - Docker Engine + Docker Compose (recommended for the complete local stack)
 - A local MongoDB instance if not using Compose
 - `jq` and GNU `base64` for the optional shell/API examples
