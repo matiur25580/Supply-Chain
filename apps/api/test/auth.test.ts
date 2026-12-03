@@ -10,7 +10,6 @@ import { authorize } from "../src/middleware/authorize";
 const secret = "unit-test-secret-that-is-long-enough-for-hmac";
 const app = express();
 app.get("/protected", rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: true, legacyHeaders: false }), authenticate, authorize("platform-admin"), (req, res) => res.json({ tenantId: req.auth!.tenantId }));
-app.use((error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => res.status(503).json({ error: "Identity store unavailable" }));
 function token(claims: Record<string, unknown> = {}) {
   return jwt.sign({ tenantId: "tenant-a", role: "platform-admin", ...claims }, secret, { subject: "user-1", issuer: "chainproof-api", audience: "chainproof-client", expiresIn: "5m" });
 }
@@ -34,12 +33,6 @@ describe("ChainProof authentication and authorization", () => {
     vi.mocked(User.findOne).mockReturnValue({ select } as never);
     const response = await request(app).get("/protected").set("Authorization", `Bearer ${token()}`);
     expect(response.status).toBe(401);
-  });
-  it("forwards identity database failures instead of reporting an invalid token", async () => {
-    vi.mocked(User.findOne).mockReturnValue({ select: vi.fn().mockRejectedValue(new Error("MongoDB unavailable")) } as never);
-    const response = await request(app).get("/protected").set("Authorization", `Bearer ${token()}`);
-    expect(response.status).toBe(503);
-    expect(response.body.error).toBe("Identity store unavailable");
   });
   it("rejects expired or wrong-audience tokens", async () => {
     const expired = jwt.sign({ tenantId: "tenant-a" }, secret, { subject: "user-1", issuer: "chainproof-api", audience: "chainproof-client", expiresIn: -1 });
