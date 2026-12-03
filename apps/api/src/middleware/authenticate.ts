@@ -19,16 +19,22 @@ export async function authenticate(request: Request, response: Response, next: N
     return;
   }
 
+  let claims: JwtPayload;
   try {
-    const claims = jwt.verify(token, secret, {
+    claims = jwt.verify(token, secret, {
       algorithms: ["HS256"], issuer: ISSUER, audience: AUDIENCE
     }) as JwtPayload;
+  } catch {
+    response.status(401).json({ error: "Invalid or expired access token" });
+    return;
+  }
 
-    if (typeof claims.sub !== "string" || typeof claims.tenantId !== "string") {
-      response.status(401).json({ error: "Invalid access token" });
-      return;
-    }
+  if (typeof claims.sub !== "string" || typeof claims.tenantId !== "string") {
+    response.status(401).json({ error: "Invalid access token" });
+    return;
+  }
 
+  try {
     // Re-read the account so deactivation and role changes take effect before
     // token expiry; the tenant predicate prevents cross-tenant identity reuse.
     const user = await User.findOne({
@@ -46,7 +52,7 @@ export async function authenticate(request: Request, response: Response, next: N
       role: user.role as ChainProofRole
     };
     next();
-  } catch {
-    response.status(401).json({ error: "Invalid or expired access token" });
+  } catch (error) {
+    next(error);
   }
 }
