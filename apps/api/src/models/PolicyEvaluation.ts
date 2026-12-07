@@ -21,4 +21,4 @@ const policyEvaluationSchema = new Schema({
 policyEvaluationSchema.index({ tenantId: 1, evaluatedAt: -1 });
 policyEvaluationSchema.index({ tenantId: 1, sbomId: 1, evaluatedAt: -1 });
 
-export const PolicyEvaluation = (models.PolicyEvaluation ?? model<any>("PolicyEvaluation", policyEvaluationSchema))) as Model<any>;
+export const PolicyEvaluation = (models.PolicyEvaluation ?? model<any>("PolicyEvaluation", policyEvaluationSchema)) as Model<any>;
