@@ -21,4 +21,4 @@ sbomIngestionJobSchema.index({ status: 1, availableAt: 1, createdAt: 1 });
 sbomIngestionJobSchema.index({ tenantId: 1, createdAt: -1 });
 sbomIngestionJobSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0, partialFilterExpression: { expiresAt: { $type: "date" } } });
 
-export const SbomIngestionJob = (models.SbomIngestionJob ?? model<any>("SbomIngestionJob", sbomIngestionJobSchema))) as Model<any>;
+export const SbomIngestionJob = (models.SbomIngestionJob ?? model<any>("SbomIngestionJob", sbomIngestionJobSchema)) as Model<any>;
