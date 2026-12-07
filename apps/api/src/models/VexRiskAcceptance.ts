@@ -20,5 +20,4 @@ const vexExceptionSchema = new Schema({
 vexExceptionSchema.index({ tenantId: 1, sbomId: 1, advisoryId: 1, purl: 1, expiresAt: 1 });
 vexExceptionSchema.index({ tenantId: 1, status: 1, expiresAt: 1 });
 
-const existing = models.VexRiskAcceptance as Model<any> | undefined;
-export const VexRiskAcceptance: Model<any> = existing ?? model<any>("VexRiskAcceptance", vexExceptionSchema);
+export const VexRiskAcceptance = (models.VexRiskAcceptance ?? model<any>("VexRiskAcceptance", vexExceptionSchema)) as Model<any>;

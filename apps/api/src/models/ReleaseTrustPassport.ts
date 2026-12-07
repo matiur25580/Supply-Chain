@@ -16,5 +16,4 @@ const releaseTrustPassportSchema = new Schema({
 releaseTrustPassportSchema.index({ tenantId: 1, passportId: 1 }, { unique: true });
 releaseTrustPassportSchema.index({ tenantId: 1, artifactDigest: 1, signedAt: -1 });
 
-const existing = models.ReleaseTrustPassport as Model<any> | undefined;
-export const ReleaseTrustPassport: Model<any> = existing ?? model<any>("ReleaseTrustPassport", releaseTrustPassportSchema);
+export const ReleaseTrustPassport = (models.ReleaseTrustPassport ?? model<any>("ReleaseTrustPassport", releaseTrustPassportSchema)) as Model<any>;
