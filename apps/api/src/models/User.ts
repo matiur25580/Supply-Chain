@@ -13,5 +13,4 @@ const userSchema = new Schema({
 // Email is unique within a tenant, not globally across customer organizations.
 userSchema.index({ tenantId: 1, email: 1 }, { unique: true });
 
-const existingUserModel = models.User as Model<any> | undefined;
-export const User: Model<any> = existingUserModel ?? model<any>("User", userSchema);
+export const User = (models.User ?? model<any>("User", userSchema))) as Model<any>;
