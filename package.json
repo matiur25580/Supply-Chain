@@ -15,7 +15,7 @@
     "typecheck:web": "tsc --noEmit -p apps/web/tsconfig.json",
     "test": "vitest run",
     "db:indexes": "tsx scripts/ensure-indexes.ts",
-    "test:integration": "vitest run apps/api/test/*.integration.test.ts --pool=forks --poolOptions.forks.singleFork",
+    "test:integration": "vitest run apps/api/test/*.integration.test.ts --pool=forks --maxWorkers=1",
     "policy:evaluate": "tsx scripts/evaluate-release-policy.ts",
     "passport:verify": "tsx scripts/verify-release-passport.ts",
     "sbom:validate": "tsx scripts/validate-sbom.ts"
@@ -53,7 +53,7 @@
     "@types/supertest": "^7.2.1",
     "jsdom": "^31.0.1",
     "supertest": "^7.0.0",
-    "vitest": "^2.1.8"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.22.2"
