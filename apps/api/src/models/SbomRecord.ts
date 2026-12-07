@@ -31,4 +31,4 @@ sbomRecordSchema.index({ tenantId: 1, createdAt: -1 });
 sbomRecordSchema.index({ tenantId: 1, ingestionJobId: 1 }, { unique: true, partialFilterExpression: { ingestionJobId: { $type: "objectId" } } });
 sbomRecordSchema.index({ tenantId: 1, documentDigest: 1 }, { unique: true, partialFilterExpression: { documentDigest: { $type: "string" } } });
 
-export const SbomRecord = (models.SbomRecord ?? model<any>("SbomRecord", sbomRecordSchema))) as Model<any>;
+export const SbomRecord = (models.SbomRecord ?? model<any>("SbomRecord", sbomRecordSchema)) as Model<any>;
