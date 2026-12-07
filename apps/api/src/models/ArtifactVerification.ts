@@ -20,4 +20,4 @@ const artifactVerificationSchema = new Schema({
 artifactVerificationSchema.index({ tenantId: 1, createdAt: -1 });
 artifactVerificationSchema.index({ tenantId: 1, artifactDigest: 1, createdAt: -1 });
 
-export const ArtifactVerification = (models.ArtifactVerification ?? model<any>("ArtifactVerification", artifactVerificationSchema))) as Model<any>;
+export const ArtifactVerification = (models.ArtifactVerification ?? model<any>("ArtifactVerification", artifactVerificationSchema)) as Model<any>;
