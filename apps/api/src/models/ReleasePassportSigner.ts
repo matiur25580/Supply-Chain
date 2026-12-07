@@ -19,4 +19,4 @@ releasePassportSignerSchema.index({ tenantId:  1, keyId: 1 }, { unique: true });
 releasePassportSignerSchema.index({ tenantId: 1, status: 1, activatedAt: -1 });
 releasePassportSignerSchema.index({ tenantId: 1 }, { unique: true, partialFilterExpression: { status: "active" } });
 
-export const ReleasePassportSigner = (models.ReleasePassportSigner ?? model<any>("ReleasePassportSigner", releasePassportSignerSchema))) as Model<any>;
+export const ReleasePassportSigner = (models.ReleasePassportSigner ?? model<any>("ReleasePassportSigner", releasePassportSignerSchema)) as Model<any>;
